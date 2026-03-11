@@ -1,0 +1,242 @@
+/* New site styling with gradient backgrounds
+	 - Solid colors and gradients are used throughout the site
+	 - No external images are referenced
+*/
+
+:root{
+	--black: #000000;
+	--red: #c31b1b;
+	--deep-blue: #071a3a;
+	--blue: #0b66ff;
+	--white: #ffffff;
+	--muted: #9aa3b2;
+}
+
+html, body { height: 100%; margin:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+/* Global text styling for better readability */
+h1, h2, h3, h4, h5, h6{ color: var(--white); font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+p, div, span, label{ color: var(--white); }
+a{ color: #5fa3ff; text-decoration: none; }
+a:hover{ color: #8ec5ff; }
+
+/* Ensure Bootstrap text utilities work correctly */
+.text-primary{ color: #5fa3ff !important; }
+.text-success{ color: #4caf50 !important; }
+.text-danger{ color: #f44336 !important; }
+.text-warning{ color: #ff9800 !important; }
+.text-info{ color: #2196f3 !important; }
+.text-white{ color: var(--white) !important; }
+.text-dark{ color: #212529 !important; }
+
+/* Form labels */
+label, .form-label{ color: var(--white); font-weight: 500; margin-bottom: 0.5rem; }
+
+/* Tables */
+table{ color: var(--white); }
+.table{ color: var(--white); }
+.table th{ font-weight: 700; }
+
+/* List items */
+ul, ol, li{ color: var(--white); }
+
+/* Badges and alerts */
+.badge{ font-weight: 600; padding: 0.5em 0.75em; }
+.alert{ border: 1px solid rgba(255,255,255,0.2); }
+
+/* Page background: lighter for better readability */
+body{
+	background: linear-gradient(135deg, #1a2332 0%, #2d3e52 100%);
+	color: var(--white);
+}
+
+/* Lighter overlay for better text visibility */
+body::after{
+	content: '';
+	position: fixed; inset:0; z-index:0;
+	background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(11,102,255,0.05));
+	pointer-events:none;
+}
+
+.container{ max-width:1140px; padding:28px; position:relative; z-index:1 }
+
+/* Navbar: semi-transparent background for better text visibility */
+.navbar{ background: rgba(0,0,0,0.3) !important; backdrop-filter: blur(10px); }
+.navbar .navbar-brand{ color: var(--white) !important; font-weight:700; text-shadow: 0 1px 3px rgba(0,0,0,0.3); }
+.navbar a, .navbar button{ color: var(--white) !important; }
+
+/* Card style for forms: better contrast for readability */
+.form-card{ display:flex; align-items:center; justify-content:center; min-height:78vh }
+.form-card .card{ width:100%; max-width:720px; border-radius:12px; overflow:hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.8); background: rgba(20,30,48,0.95); color:var(--white); border: 1px solid rgba(255,255,255,0.1); }
+.form-card .card .hero{ height:160px; background: linear-gradient(135deg, #0b66ff, #4a90ff); position:relative }
+.form-card .card .hero::after{ content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.2)); }
+.form-card .card .card-body{ padding:28px; color: var(--white) }
+
+/* Form inputs: improved visibility and readability */
+.form-control{ border-radius:8px; border:1px solid rgba(255,255,255,0.25); padding:10px 12px; background: rgba(255,255,255,0.12); color: var(--white); font-weight: 500; }
+.form-control::placeholder{ color: rgba(255,255,255,0.75); }
+.form-control:focus{ background: rgba(255,255,255,0.18); border-color: rgba(11,102,255,0.8); outline: none; }
+.btn-primary{ background: linear-gradient(90deg, #0b66ff, #4a90ff); border: none; color:var(--white); font-weight: 600; box-shadow: 0 4px 12px rgba(11,102,255,0.4); }
+
+/* Footer: improved background and text visibility */
+.site-footer{ position:relative; overflow:hidden; padding:36px 0; margin-top:48px }
+.site-footer::before{ content:''; position:absolute; inset:0; background: linear-gradient(135deg, rgba(10,20,35,0.95), rgba(20,35,55,0.95)); }
+.site-footer .container{ position:relative; z-index:2 }
+.site-footer h5, .site-footer p, .site-footer a{ color: var(--white); }
+.site-footer h5{ font-weight: 700; }
+.site-footer a{ text-decoration:none; }
+
+/* Payments list: better contrast for readability */
+.payment{ background: rgba(255,255,255,0.12); padding:16px; border-radius:10px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; border: 1px solid rgba(255,255,255,0.2); }
+.payment .muted{ color: rgba(255,255,255,0.9) }
+
+/* Dashboard cards: better background for text readability */
+.card{ background: rgba(30,42,60,0.85); border:1px solid rgba(255,255,255,0.15); color: var(--white); }
+.card h1, .card h2, .card h3, .card h4, .card h5, .card h6{ color: var(--white); font-weight: 700; }
+.card p, .card div{ color: var(--white); }
+
+/* Back button: rounded, contrasting */
+.back-btn{ position: fixed; right:20px; bottom:20px; z-index:999; width:48px; height:48px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--red); color:var(--white); box-shadow: 0 8px 30px rgba(0,0,0,0.45); border: 2px solid rgba(0,0,0,0.15) }
+
+/* Make hero sections responsive and taller on desktop with gradient background */
+.hero-image{ width:100%; height:320px; background: linear-gradient(135deg, #0b66ff, #4a90ff); border-radius:10px; margin-bottom:20px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+
+/* Utility: improved muted text readability */
+.muted{ color: rgba(255,255,255,0.85); }
+.text-muted{ color: rgba(255,255,255,0.85) !important; }
+
+/* Notification Modal Styling */
+#notificationModal .modal-content{ 
+  background: rgba(30,42,60,0.98); 
+  border: 1px solid rgba(255,255,255,0.2); 
+  color: var(--white);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+#notificationModal .modal-header{ 
+  border-bottom: 1px solid rgba(255,255,255,0.15); 
+}
+#notificationModal .modal-footer{ 
+  border-top: 1px solid rgba(255,255,255,0.15); 
+}
+#notificationModal .modal-title{ 
+  color: var(--white); 
+  font-weight: 700; 
+}
+#notificationModal .btn-close{ 
+  filter: invert(1); 
+  opacity: 0.8; 
+}
+#notificationModal .btn-close:hover{ 
+  opacity: 1; 
+}
+#notificationModalMessage{ 
+  color: var(--white); 
+  font-size: 1rem; 
+  line-height: 1.6; 
+}
+#notificationModalDate{ 
+  color: rgba(255,255,255,0.7); 
+}
+@media (max-width:720px){ .container{ padding:12px } .hero-image{ height:180px } }
+
+/* ensure footer links are visible */
+.site-footer .footer-link{ color: rgba(255,255,255,0.9) }
+
+/* --- Animations & Hover transitions --- */
+/* smooth default transitions for interactive elements */
+* { box-sizing: border-box; }
+a, button, .btn, .card, .form-control, .payment, .hero-image, .back-btn {
+	transition: all 240ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* Cards lift and slightly scale on hover */
+.card:hover{ transform: translateY(-10px) scale(1.01); box-shadow: 0 20px 50px rgba(2,6,23,0.7); }
+
+/* Buttons: subtle lift and color deepen */
+.btn:hover{ transform: translateY(-4px) scale(1.02); filter: brightness(1.03); }
+.btn:active{ transform: translateY(-1px) scale(0.98); }
+
+/* Inputs: highlight on focus */
+.form-control:focus{ box-shadow: 0 6px 18px rgba(11,34,68,0.12); border-color: rgba(11,102,255,0.6); }
+
+/* Payments item hover */
+.payment{ transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms; }
+.payment:hover{ transform: translateY(-6px); box-shadow: 0 14px 40px rgba(2,6,23,0.55); }
+
+/* Hero image parallax-like shift on hover */
+.hero-image{ transition: background-position 800ms ease, transform 420ms cubic-bezier(.2,.9,.2,1); }
+.hero-image:hover{ background-position: 40% 60%; transform: scale(1.01); }
+
+/* Back button playful hover */
+.back-btn:hover{ transform: translateY(-6px) rotate(-6deg) scale(1.06); box-shadow: 0 24px 60px rgba(0,0,0,0.55); }
+
+/* Links subtle underline animation */
+.site-footer a, a.footer-link { position: relative; }
+.site-footer a::after, a.footer-link::after{ content: ''; position: absolute; left:0; right:0; bottom:-4px; height:2px; background: rgba(255,255,255,0.18); transform: scaleX(0); transform-origin:left; transition: transform 220ms ease; }
+.site-footer a:hover::after, a.footer-link:hover::after{ transform: scaleX(1); }
+
+/* small pulsing accent for notifications */
+@keyframes pulse {
+	0% { transform: scale(1); opacity: 1 }
+	70% { transform: scale(1.06); opacity: 0.8 }
+	100% { transform: scale(1); opacity: 1 }
+}
+.pulse { animation: pulse 1600ms ease-in-out infinite; }
+
+/* gentle floating animation used on decorative elements */
+@keyframes floaty {
+	0% { transform: translateY(0) }
+	50% { transform: translateY(-6px) }
+	100% { transform: translateY(0) }
+}
+.floaty { animation: floaty 4200ms ease-in-out infinite; }
+
+/* small slide-in used for initial content appearance */
+@keyframes slideInUp { from { opacity:0; transform: translateY(12px) } to { opacity:1; transform:none } }
+.slide-in-up { animation: slideInUp 480ms cubic-bezier(.2,.9,.2,1) both }
+
+/* apply slide-in to main headings */
+h3.fw-bold, h4.fw-bold { will-change: transform, opacity; }
+h3.fw-bold { animation: slideInUp 540ms ease both }
+/* Make navbar a positioning reference */
+
+.navbar {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Notification dropdown should float above dashboard */
+#notifMenu {
+  position: absolute !important;
+  top: 110%;              /* slightly below the bell */
+  right: 0;
+  z-index: 2000 !important; /* higher than cards and content */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  border-radius: 12px;
+}
+
+/* Optional: smoother look */
+#notifMenu .list-group-item {
+  border: none;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+#notifMenu .list-group-item:last-child {
+  border-bottom: none;
+}
+
+.navbar .container {
+  overflow: visible;
+}
+
+#notifMenu {
+  transform: translateY(10px);
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu.show#notifMenu {
+  transform: translateY(0);
+  opacity: 1;
+}
+/* End of new site styling */
